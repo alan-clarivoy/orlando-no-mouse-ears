@@ -36,6 +36,23 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;ma
 .lede{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:22px 0 0;font-weight:600}
 .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .meta b{background:var(--cream);border:3px solid var(--ink);padding:6px 12px;font-size:14px;box-shadow:4px 4px 0 var(--ink)}
+.hero h1{position:relative}
+.egg{position:absolute;inset:0;pointer-events:none;font-style:normal;-webkit-text-stroke:0;text-shadow:none}
+.egg svg{position:absolute;left:3%;top:-.62em;width:1.7em;height:auto;animation:earsIn .4s cubic-bezier(.2,1.6,.4,1) both}
+.egg strong{position:absolute;left:16%;top:.08em;font:400 .6em/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#d7263d;background:rgba(255,243,220,.9);border:.07em solid #d7263d;padding:.04em .22em;transform:rotate(-12deg);animation:stampIn .28s .5s cubic-bezier(.3,1.5,.5,1) both}
+.egg.drop svg{animation:earsDrop .9s ease-in forwards}
+.egg.drop strong{animation:eggFade .5s .45s forwards}
+@keyframes earsIn{from{transform:translateY(-.5em) scale(.3);opacity:0}}
+@keyframes stampIn{from{transform:rotate(-12deg) scale(2.6);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+@keyframes earsDrop{to{transform:translateY(2.6em) rotate(40deg);opacity:0}}
+@keyframes eggFade{to{opacity:0}}
+.spookcar{position:absolute;left:58%;bottom:8%;width:58px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.45));pointer-events:none}
+.spookcar svg{display:block;width:100%;height:auto}
+.sign:hover .spookcar,.sign.roll .spookcar{animation:uphill 3.2s ease-in-out}
+@keyframes uphill{0%{transform:none}45%{transform:translate(-95px,-62px) rotate(-14deg)}60%{transform:translate(-95px,-62px) rotate(-14deg)}100%{transform:none}}
+.pm{cursor:pointer;transform-box:fill-box;transform-origin:center}
+.pm.thunk{animation:thunk .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thunk{0%{transform:scale(1.4) rotate(-10deg);opacity:.2}100%{transform:none;opacity:1}}
 .note{font-family:"Permanent Marker",cursive;font-size:clamp(17px,1.5vw,20px);line-height:1.35;max-width:26em;margin:22px 0 0;transform:rotate(-1.5deg)}
 .pick{position:absolute;top:14px;left:-12px;z-index:3;background:var(--sun);color:var(--ink);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:5px 10px 6px;transform:rotate(-4deg);line-height:1.1}
 a.pick{text-decoration:none;transition:transform .15s}
@@ -173,10 +190,6 @@ details li{margin:5px 0}
     <rect x="12" y="12" width="376" height="476" fill="#fff" stroke="#151018" stroke-width="4"/>
     <rect x="26" y="26" width="348" height="448" fill="url(#pcbg)" stroke="#151018" stroke-width="2"/>
     <g transform="translate(306 42)"><rect width="56" height="66" fill="#fff" stroke="#151018" stroke-width="2" stroke-dasharray="4 3"/><rect x="6" y="6" width="44" height="54" fill="#00c2c7"/><circle cx="28" cy="26" r="12" fill="#ffd23f"/><rect x="6" y="40" width="44" height="20" fill="#3ccf4e"/><text x="28" y="56" text-anchor="middle" font-family="Anton, sans-serif" font-size="13" fill="#151018">27¢</text></g>
-    <g fill="none" stroke="#151018" stroke-width="1.8" opacity=".55"><circle cx="250" cy="110" r="30"/><path d="M286 98q12-8 24 0t24 0t24 0M286 110q12-8 24 0t24 0t24 0M286 122q12-8 24 0t24 0t24 0"/></g>
-    <text x="250" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="8.5" fill="#151018" opacity=".75">CLARIVOY</text>
-    <text x="250" y="112.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="8.5" fill="#151018" opacity=".75">BOOTH 961</text>
-    <text x="250" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="7.5" fill="#151018" opacity=".75">FEB 17 2027</text>
     <text x="46" y="84" font-family="Permanent Marker, cursive" font-size="28" fill="#151018" transform="rotate(-5 46 84)">Greetings from</text>
     <text x="58" y="122" font-family="Permanent Marker, cursive" font-size="26" fill="#ff3d8b" transform="rotate(-5 58 122)">the other</text>
     <g font-family="Anton, Impact, sans-serif" font-size="150" text-anchor="middle" letter-spacing="2">
@@ -187,6 +200,13 @@ details li{margin:5px 0}
     </g>
     <rect x="26" y="446" width="348" height="28" fill="#151018"/>
     <text x="200" y="466" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#ffd23f" letter-spacing="1.5">NADA SHOW 2027 · NO MOUSE EARS REQUIRED</text>
+    <g class="pm">
+    <rect x="216" y="76" width="146" height="66" rx="33" fill="transparent"/>
+    <g fill="none" stroke="#151018" stroke-width="1.8" opacity=".55"><circle cx="250" cy="110" r="30"/><path d="M286 98q12-8 24 0t24 0t24 0M286 110q12-8 24 0t24 0t24 0M286 122q12-8 24 0t24 0t24 0"/></g>
+    <text x="250" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="8.5" fill="#151018" opacity=".75">CLARIVOY</text>
+    <text x="250" y="112.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="8.5" fill="#151018" opacity=".75">BOOTH 961</text>
+    <text x="250" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="7.5" fill="#151018" opacity=".75">FEB 17 2027</text>
+    </g>
    </svg>
   </div>
  </div>
@@ -275,7 +295,7 @@ const S=[
 ]},
 {id:"weekend",cls:"s-week",c:"#00c2c7",title:"The Weekend",intro:"The expo closes Saturday. Your flight is Monday. Rent a car and see the Florida that was here before the theme parks.",hand:"36 hours. Make them weird.",items:[
 {n:"Old Town Car Cruise",mp:[["Old Town", "Old Town 5770 W Irlo Bronson Memorial Hwy Kissimmee FL", "ChIJ8U3jgFh_3YgRLAEhFIVbyxo"]],img:"signs/old-town.jpg",w:"Kissimmee",t:"20",d:"Cars from 1985 and earlier line the brick Main Street from early afternoon, and the parade starts at 8:30 p.m. Friday nights are muscle cars. Free to look, free to show.",f:"It bills itself as America's longest-running weekly car show and hasn't missed a Saturday in 36 years.",g:"you sell cars and still love them.",s:"you've seen enough chrome this week."},
-{n:"Spook Hill",mp:[["Spook Hill", "Spook Hill Lake Wales FL", "ChIJJ-3jvCIJ3YgRhMp27bO9PFE"]],img:"signs/spook-hill.jpg",w:"Lake Wales",t:"60",d:"Stop at the white line, put the car in neutral and watch it roll backward, uphill. It's an optical illusion on a public road, and it's on the National Register of Historic Places.",f:"The local chamber director once blamed the weaker effect on modern cars: smaller cars don't feel it like the big ones did.",g:"you have a rental car and a sense of humor.",s:"your attractions need a ticket booth to feel real."},
+{n:"Spook Hill",egg:"spook",mp:[["Spook Hill", "Spook Hill Lake Wales FL", "ChIJJ-3jvCIJ3YgRhMp27bO9PFE"]],img:"signs/spook-hill.jpg",w:"Lake Wales",t:"60",d:"Stop at the white line, put the car in neutral and watch it roll backward, uphill. It's an optical illusion on a public road, and it's on the National Register of Historic Places.",f:"The local chamber director once blamed the weaker effect on modern cars: smaller cars don't feel it like the big ones did.",g:"you have a rental car and a sense of humor.",s:"your attractions need a ticket booth to feel real."},
 {n:"Showcase of Citrus",mp:[["Showcase of Citrus", "Showcase of Citrus 15051 Frank Jarrell Rd Clermont FL", "ChIJW5C20gaI54gRZuH_-8hPQy8"]],img:"signs/showcase-of-citrus.jpg",w:"Clermont",t:"35",d:"A working citrus farm that tours you through the groves in giant monster trucks, then hands you a beer at its outdoor bar.",f:"The trucks are billed as the world's largest 4x4s: 14 feet wide, 16 feet tall and 40 feet long.",g:"you want the most Florida hour of your life.",s:"you get carsick."},
 {n:"Gatorland",mp:[["Gatorland", "Gatorland 14501 S Orange Blossom Trl Orlando FL", "ChIJ9RHZGx6H3YgRnWVYIWsHNPM"]],img:"signs/gatorland.jpg",w:"South Orlando",t:"20",d:"Orlando's first big attraction, open since 1949 and still owned by the founding family. Old Florida in its purest form: gators, crocodiles and a walk-through entrance shaped like a giant gator mouth.",f:"In 1960 the founder offered $1,000 to anyone who could prove a bigger captive crocodile than Bonecrusher existed. Nobody did.",g:"you want a theme park from before theme parks.",s:"reptiles are a no."},
 {n:"Cassadaga",pk:"Yuriy's pick",pu:1,mp:[["Cassadaga", "Cassadaga Bookstore and Welcome Center 1112 Stevens St Cassadaga FL", "ChIJSQDIXuwZ54gR1Y6A9efgaCw"]],img:"signs/cassadaga.jpg",w:"North of Orlando",t:"50",d:"A spiritualist camp founded in 1894, with dozens of certified mediums, moss-draped streets and the 1927 Hotel Cassadaga, which is said to be haunted. Walk-in readings run about $50 to $200 an hour.",f:"The camp has 38 certified mediums, and certification can take four years or more.",g:"you want a second opinion on your 2027 forecast.",s:"you're a hard skeptic with no sense of fun."},
@@ -298,7 +318,7 @@ const tilt=i=>[-0.8,0.6,-0.4,0.9,-0.6,0.4][i%6]+"deg";
 const card=(it,i,c)=>`<article class="card" style="--r:${tilt(i)};--c:${c}">
  <div class="badge2" aria-label="${it.t} minute drive from the convention center"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="arcT" d="M16,50 A34,34 0 0,1 84,50"/><path id="arcB" d="M8,50 A42,42 0 0,0 92,50"/></defs><circle cx="50" cy="50" r="47" fill="#ffd23f" stroke="#151018" stroke-width="3.5"/><circle cx="50" cy="50" r="27" fill="none" stroke="#151018" stroke-width="1.5" stroke-dasharray="2 3"/><text font-family="Inter,sans-serif" font-weight="800" font-size="9" letter-spacing="1" fill="#151018" text-anchor="middle"><textPath href="#arcT" startOffset="50%">DRIVE TIME FROM</textPath></text><text font-family="Inter,sans-serif" font-weight="800" font-size="9" letter-spacing="1" fill="#151018" text-anchor="middle"><textPath href="#arcB" startOffset="50%">CONVENTION</textPath></text><text x="11" y="53.5" text-anchor="middle" font-size="8" fill="#151018">★</text><text x="89" y="53.5" text-anchor="middle" font-size="8" fill="#151018">★</text><text x="50" y="55" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="24" fill="#151018">${it.t}</text><text x="50" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="8.5" fill="#151018">MIN</text></svg></div>
  ${it.pk?(it.pu?`<a class="pick" href="https://www.clarivoy.com/about#cvab-team" target="_blank" rel="noopener" title="Meet the Clarivoy team"><small>Clarivoy team pick</small><b>${it.pk}</b></a>`:`<div class="pick"><small>Clarivoy team pick</small><b>${it.pk}</b></div>`):''}
- ${it.img?`<div class="sign photo" style="--fit:${it.fit||'cover'};--pos:${it.pos||'50% 50%'}"><img src="${it.img}" alt="${it.n} sign" loading="lazy"></div>`:`<div class="sign"><div class="neon">${it.n}</div><span class="slot">Sign photo coming</span></div>`}
+ ${it.img?`<div class="sign photo" style="--fit:${it.fit||'cover'};--pos:${it.pos||'50% 50%'}"><img src="${it.img}" alt="${it.n} sign" loading="lazy">${it.egg==='spook'?'<span class="spookcar" aria-hidden="true"><svg viewBox="0 0 64 34"><path d="M3 24h58v-8l-9-3-8-8H21l-9 8-7 1z" fill="#fff3dc" stroke="#151018" stroke-width="2.5" stroke-linejoin="round"/><path d="M23 8h9v6H17zM35 8h7l6 6H35z" fill="#00c2c7" stroke="#151018" stroke-width="1.5"/><circle cx="17" cy="25" r="6" fill="#151018"/><circle cx="48" cy="25" r="6" fill="#151018"/><circle cx="17" cy="25" r="2" fill="#fff3dc"/><circle cx="48" cy="25" r="2" fill="#fff3dc"/></svg></span>':''}</div>`:`<div class="sign"><div class="neon">${it.n}</div><span class="slot">Sign photo coming</span></div>`}
  <div class="body">
   <div class="where">${it.w}</div>
   <h3>${it.n}</h3>
@@ -315,6 +335,19 @@ document.getElementById('sections').innerHTML=S.map(s=>`<section class="sec band
   <div class="grid">${s.items.map((it,i)=>card(it,i,s.c)).join('')}</div>
  </div>
 </section>`).join('');
+}
+</script>
+<script>
+{
+const h=document.querySelector('.hero h1');let buf='',busy=false;
+const go=()=>{if(busy)return;busy=true;const e=document.createElement('em');e.className='egg';e.setAttribute('aria-hidden','true');
+e.innerHTML='<svg viewBox="0 0 200 90"><path d="M28 84Q100 44 172 84" fill="none" stroke="#151018" stroke-width="9" stroke-linecap="round"/><circle cx="44" cy="40" r="34" fill="#151018"/><circle cx="156" cy="40" r="34" fill="#151018"/></svg><strong>NOPE</strong>';
+h.appendChild(e);setTimeout(()=>e.classList.add('drop'),1800);setTimeout(()=>{e.remove();busy=false},3000)};
+addEventListener('keydown',k=>{if(!k.key||k.key.length!==1)return;buf=(buf+k.key.toLowerCase()).slice(-5);if(buf==='mouse')go()});
+let taps=0,tt;const sub=h.querySelector('span');sub&&sub.addEventListener('click',()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,900);if(taps>=3){taps=0;go()}});
+document.addEventListener('click',ev=>{const s=ev.target.closest&&ev.target.closest('.sign');if(s&&s.querySelector('.spookcar')){s.classList.remove('roll');void s.offsetWidth;s.classList.add('roll')}});
+const pm=document.querySelector('.pm');if(pm){const t=pm.querySelectorAll('text');const msgs=[['WISH YOU','WERE AT','BOOTH 961'],['TELL US','WHERE YOU','ENDED UP'],['CLARIVOY','BOOTH 961','FEB 17 2027']];let i=0;
+pm.addEventListener('click',()=>{const m=msgs[i++%msgs.length];t.forEach((x,j)=>x.textContent=m[j]);pm.classList.remove('thunk');void pm.getBBox();pm.classList.add('thunk')})}
 }
 </script>
 </body>
