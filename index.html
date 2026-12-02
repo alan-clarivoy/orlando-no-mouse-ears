@@ -36,6 +36,10 @@ h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;ma
 .lede{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:22px 0 0;font-weight:600}
 .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .meta b{background:var(--cream);border:3px solid var(--ink);padding:6px 12px;font-size:14px;box-shadow:4px 4px 0 var(--ink)}
+.note{font-family:"Permanent Marker",cursive;font-size:clamp(17px,1.5vw,20px);line-height:1.35;max-width:26em;margin:22px 0 0;transform:rotate(-1.5deg)}
+.pick{position:absolute;top:14px;left:-12px;z-index:3;background:var(--sun);color:var(--ink);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:5px 10px 6px;transform:rotate(-4deg);line-height:1.1}
+.pick small{display:block;font:800 10px/1.2 Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase}
+.pick b{display:block;font:400 17px/1.1 "Permanent Marker",cursive}
 .poster{position:relative;aspect-ratio:4/5;max-height:620px;width:100%}
 .poster svg{width:100%;height:100%;display:block}
 
@@ -140,6 +144,7 @@ details li{margin:5px 0}
    <h1>Orlando:<span>no mouse ears required</span></h1>
    <p class="lede">Password bars, a hill that rolls your rental car uphill, a tiki bar named after a dead Vegas casino, and a pyramid built from rocks from every state. This is the Orlando the locals keep for themselves.</p>
    <div class="meta"><b>Feb 17-20, 2027</b><b>Orange County Convention Center</b><b>39 picks</b></div>
+   <p class="note">We track where car buyers come from. This week, we're tracking where you end up.</p>
   </div>
   <div class="poster" aria-hidden="true">
    <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
@@ -157,8 +162,9 @@ details li{margin:5px 0}
     <rect x="26" y="26" width="348" height="448" fill="url(#pcbg)" stroke="#151018" stroke-width="2"/>
     <g transform="translate(306 42)"><rect width="56" height="66" fill="#fff" stroke="#151018" stroke-width="2" stroke-dasharray="4 3"/><rect x="6" y="6" width="44" height="54" fill="#00c2c7"/><circle cx="28" cy="26" r="12" fill="#ffd23f"/><rect x="6" y="40" width="44" height="20" fill="#3ccf4e"/><text x="28" y="56" text-anchor="middle" font-family="Anton, sans-serif" font-size="13" fill="#151018">27¢</text></g>
     <g fill="none" stroke="#151018" stroke-width="1.8" opacity=".55"><circle cx="250" cy="110" r="30"/><path d="M286 98q12-8 24 0t24 0t24 0M286 110q12-8 24 0t24 0t24 0M286 122q12-8 24 0t24 0t24 0"/></g>
-    <text x="250" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="9" fill="#151018" opacity=".7">ORLANDO FL</text>
-    <text x="250" y="119" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="9" fill="#151018" opacity=".7">FEB 17 2027</text>
+    <text x="250" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="8.5" fill="#151018" opacity=".75">CLARIVOY</text>
+    <text x="250" y="112.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="8.5" fill="#151018" opacity=".75">BOOTH 961</text>
+    <text x="250" y="124" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="7.5" fill="#151018" opacity=".75">FEB 17 2027</text>
     <text x="46" y="84" font-family="Permanent Marker, cursive" font-size="28" fill="#151018" transform="rotate(-5 46 84)">Greetings from</text>
     <text x="58" y="122" font-family="Permanent Marker, cursive" font-size="26" fill="#ff3d8b" transform="rotate(-5 58 122)">the other</text>
     <g font-family="Anton, Impact, sans-serif" font-size="150" text-anchor="middle" letter-spacing="2">
@@ -230,7 +236,7 @@ details li{margin:5px 0}
 {
 const S=[
 {id:"breakfast",cls:"s-break",c:"#ffd23f",title:"Before the Show",intro:"Breakfast, because the show floor eats your whole day. Nobody leaves the convention center for lunch, so we didn't list any.",hand:"Coffee first. Then booths.",items:[
-{n:"Se7en Bites",img:"signs/se7en-bites.jpg",w:"Milk District",t:"25",d:"Chef Trina Gregory-Propst's Southern bakery and brunch counter: biscuits, pot pies and pies piled on the counter. The bake shop runs Wednesday through Sunday mornings, which lines up with show week.",f:"The signature is the Minnie Pearl biscuit. Order it, then explain to the table who Minnie Pearl was.",g:"you want a breakfast worth being 20 minutes late to the keynote for.",s:"you need to be on the floor by 8:30."},
+{n:"Se7en Bites",pk:"Steve's pick",img:"signs/se7en-bites.jpg",w:"Milk District",t:"25",d:"Chef Trina Gregory-Propst's Southern bakery and brunch counter: biscuits, pot pies and pies piled on the counter. The bake shop runs Wednesday through Sunday mornings, which lines up with show week.",f:"The signature is the Minnie Pearl biscuit. Order it, then explain to the table who Minnie Pearl was.",g:"you want a breakfast worth being 20 minutes late to the keynote for.",s:"you need to be on the floor by 8:30."},
 {n:"Dochi",img:"signs/dochi.jpg",w:"Mills 50",t:"25",d:"Japanese mochi donuts, chewy and pull-apart, started by two longtime friends. Weekly specials rotate through flavors you won't find at the hotel buffet.",f:"Sometimes the special is strawberry Pocky. Pocky, on a donut.",g:"you're buying for the booth team and want to be a hero.",s:"you want eggs. These are donuts."},
 {n:"Hash House A Go Go",img:"signs/hash-house.jpg",w:"International Drive",t:"5",d:"It's a chain, but a ridiculous one: plates the size of hubcaps and a go-big-or-go-home attitude. It's also the only pick on this page you can reach and still make the show floor opening.",f:"Split one plate between two people. You'll still bring leftovers to the booth.",g:"you're starving and short on time.",s:"you came for something local. Keep scrolling."},
 {n:"Wally's",img:"signs/wallys.jpg",w:"Mills 50",t:"25",d:"Not a recommendation. A public service announcement: Orlando's best-loved dive bar is listed as opening at 7 a.m. on weekdays.",f:"It started as a liquor store in 1954 and still sells bottles to go.",g:"you lost a bet.",s:"you are a functioning adult with a 9 a.m. meeting.",st:"Status check: New owners have filed plans for a new concept here. We'll update this before showtime."}
@@ -241,11 +247,11 @@ const S=[
 {n:"Ánh Hồng, Pho 88 or Viet-Nomz",img:"signs/vietnamese-trio.jpg",w:"Mills 50",t:"25",d:"Orlando Weekly readers' top three Vietnamese restaurants for 2025. Pick one, order pho, and tell the people still on I-Drive what they're missing.",f:"Ánh Hồng's menu has more than 200 traditional dishes. You won't finish reading it before the food comes.",g:"you want the real Little Saigon.",s:"your group thinks fusion means sushi rolls."},
 {n:"Linda's La Cantina",img:"signs/lindas.jpg",w:"East Colonial Drive",t:"30",d:"Central Florida's oldest restaurant, serving steaks since 1947. Checkered tablecloths, a dark lounge and baked potatoes with properly crispy skin.",f:"A longtime Orlando food critic has reviewed it more than once and keeps admitting he doesn't understand why it's packed every night. It still is.",g:"you're taking the dealer principal somewhere with history.",s:"you need small plates and a DJ."},
 {n:"Hollerbach's Willow Tree Café",img:"signs/willow-tree.jpg",w:"Sanford",t:"45",d:"A German beer hall in historic downtown Sanford, with schnitzel, wurst, beer in a glass boot and a crowd that sings along. The resident duo, Jimmy & Eckhard, plays Thursday through Sunday.",f:"One reviewer praised the band for playing cowbells, a saw and a turkey baster.",g:"you've got a group of 10 and a designated driver.",s:"you didn't book. Weekend tables go weeks out."},
-{n:"YH Seafood Clubhouse",img:"signs/yh-seafood.jpg",w:"International Drive",t:"5",d:"A Michelin Bib Gourmand pick in the convention district: great seafood at a fair price, close enough that nobody has to call an Uber.",f:"Michelin's inspectors gave 14 Orlando restaurants a Bib Gourmand for 2026. This is the closest one to your booth.",g:"it's Thursday, your feet hurt and you won't leave I-Drive.",s:"you want a neighborhood with character."},
-{n:"Sorekara",img:"signs/sorekara.jpg",w:"Baldwin Park",t:"30",d:"The splurge. One of only two restaurants in all of Florida with two Michelin stars, tucked into Baldwin Park.",f:"The other two-star restaurant in Florida is in Miami. This one is a 30-minute ride from the convention center.",g:"you closed a deal on the show floor.",s:"you're expensing it to a company that reads receipts."}
+{n:"YH Seafood Clubhouse",pk:"Matt's pick",img:"signs/yh-seafood.jpg",w:"International Drive",t:"5",d:"A Michelin Bib Gourmand pick in the convention district: great seafood at a fair price, close enough that nobody has to call an Uber.",f:"Michelin's inspectors gave 14 Orlando restaurants a Bib Gourmand for 2026. This is the closest one to your booth.",g:"it's Thursday, your feet hurt and you won't leave I-Drive.",s:"you want a neighborhood with character."},
+{n:"Sorekara",pk:"Molly's pick",img:"signs/sorekara.jpg",w:"Baldwin Park",t:"30",d:"The splurge. One of only two restaurants in all of Florida with two Michelin stars, tucked into Baldwin Park.",f:"The other two-star restaurant in Florida is in Miami. This one is a 30-minute ride from the convention center.",g:"you closed a deal on the show floor.",s:"you're expensing it to a company that reads receipts."}
 ]},
 {id:"after-dark",cls:"s-dark",c:"#ff3d8b",title:"After Dark",intro:"Password doors, a bar hidden in a comic book store, tiki rooms dark enough to hand you a flashlight, and dives that have outlived three generations of owners.",hand:"The reception ends at 9. This is where you go next.",items:[
-{n:"Hanson's Shoe Repair",img:"signs/hansons.jpg",w:"Downtown",t:"20",d:"Orlando's original speakeasy, on the top floor of an 1880s building. You need the day's password to get in: call 407-476-9446 or check their X account. It holds about 30 to 40 people.",f:"The building held a real shoe repair shop that displayed Orlando's first electric sign.",g:"you have a group of four and the password.",s:"you're rolling in with the whole sales team."},
+{n:"Hanson's Shoe Repair",pk:"Chris's pick",img:"signs/hansons.jpg",w:"Downtown",t:"20",d:"Orlando's original speakeasy, on the top floor of an 1880s building. You need the day's password to get in: call 407-476-9446 or check their X account. It holds about 30 to 40 people.",f:"The building held a real shoe repair shop that displayed Orlando's first electric sign.",g:"you have a group of four and the password.",s:"you're rolling in with the whole sales team."},
 {n:"Herman's Loan Office",img:"signs/hermans.jpg",w:"Downtown",t:"20",d:"Hanson's sister bar, a few doors down Pine Street and a little harder to find. Do both and call it a crawl.",f:"Same owners, same commitment to bars that look like something else.",g:"Hanson's is full.",s:"you get lost easily after two drinks."},
 {n:"Vault 5421",img:"signs/vault-5421.jpg",w:"International Drive",t:"10",d:"Walk through Gods & Monsters, a giant comic book and sci-fi store, and find a post-apocalyptic bar in the back, styled after Fallout and Mad Max. 21+ only. Open Wednesday through Sunday, late on Friday and Saturday.",f:"Some nights they host Dungeons & Dragons & Drinking. Three Ds.",g:"you want the weirdest bar closest to the convention center.",s:"your idea of a hidden bar involves velvet."},
 {n:"Aku Aku Tiki Bar",img:"signs/aku-aku.jpg",w:"Downtown, by Lake Eola",t:"20",d:"Kitschy 1960s Polynesian pop, rum in bowls and strong, well-made drinks. Next door is its mid-century sister, the Stardust Lounge.",f:"It's named after the tiki bar inside the old Stardust Casino in Las Vegas. You're in Orlando drinking to a dead Vegas casino.",g:"you want tiki without a reservation.",s:"rum is not your friend."},
@@ -280,6 +286,7 @@ const S=[
 const tilt=i=>[-0.8,0.6,-0.4,0.9,-0.6,0.4][i%6]+"deg";
 const card=(it,i,c)=>`<article class="card" style="--r:${tilt(i)};--c:${c}">
  <div class="badge"><span><b>${it.t}</b>min</span></div>
+ ${it.pk?`<div class="pick"><small>Clarivoy team pick</small><b>${it.pk}</b></div>`:''}
  ${it.img?`<div class="sign photo" style="--fit:${it.fit||'cover'};--pos:${it.pos||'50% 50%'}"><img src="${it.img}" alt="${it.n} sign" loading="lazy"></div>`:`<div class="sign"><div class="neon">${it.n}</div><span class="slot">Sign photo coming</span></div>`}
  <div class="body">
   <div class="where">${it.w}</div>
