@@ -286,7 +286,7 @@ const card=(it,i,c)=>`<article class="card" style="--r:${tilt(i)};--c:${c}">
   <h3>${it.n}</h3>
   <p>${it.d}</p>
   ${it.st?`<div class="flag"><b>Status check</b>${it.st.replace(/^Status check: /,'')}</div>`:''}
-  <div class="sticker"><span>Tell it at dinner</span>${it.f}</div>
+  <div class="sticker"><span>Wait, really?</span>${it.f}</div>
   <div class="stamps"><div class="stamp go"><span>Go if</span>${it.g}</div><div class="stamp skip"><span>Skip if</span>${it.s}</div></div>
  </div>
 </article>`;
