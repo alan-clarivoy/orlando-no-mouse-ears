@@ -83,6 +83,8 @@ nav.links a:hover,nav.links a:focus-visible{background:var(--ink);color:var(--su
 .sign.photo img{display:block;width:100%;height:100%;object-fit:var(--fit,cover);object-position:var(--pos,50% 50%);filter:saturate(1.15) contrast(1.05)}
 .sign.photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 6px rgba(255,61,139,.0),inset 0 -40px 40px -20px rgba(0,0,0,.45);pointer-events:none}
 .slot{position:absolute;left:10px;bottom:8px;font:600 11.5px/1 Inter,sans-serif;color:rgba(255,243,220,.55)}
+.badge2{position:absolute;top:-22px;right:-18px;width:96px;height:96px;z-index:2;transform:rotate(8deg);filter:drop-shadow(3px 3px 0 #151018)}
+.badge2 svg{width:100%;height:100%;display:block}
 .badge{position:absolute;top:-16px;right:-14px;width:76px;height:76px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);display:grid;place-items:center;text-align:center;font:800 13px/1.05 Inter,sans-serif;transform:rotate(8deg);z-index:2;box-shadow:3px 3px 0 var(--ink)}
 .badge b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:22px;line-height:1}
 .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -140,7 +142,7 @@ details li{margin:5px 0}
  .poster{max-width:400px;margin:0 auto}
  .strip .wrap{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:420px){.stamps{grid-template-columns:1fr}.badge{right:-6px}}
+@media (max-width:420px){.stamps{grid-template-columns:1fr}.badge{right:-6px}.badge2{right:-6px;width:84px;height:84px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -294,7 +296,7 @@ const S=[
 ];
 const tilt=i=>[-0.8,0.6,-0.4,0.9,-0.6,0.4][i%6]+"deg";
 const card=(it,i,c)=>`<article class="card" style="--r:${tilt(i)};--c:${c}">
- <div class="badge"><span><b>${it.t}</b>min</span></div>
+ <div class="badge2" aria-label="${it.t} minute drive from the convention center"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="arcT" d="M16,50 A34,34 0 0,1 84,50"/><path id="arcB" d="M8,50 A42,42 0 0,0 92,50"/></defs><circle cx="50" cy="50" r="47" fill="#ffd23f" stroke="#151018" stroke-width="3.5"/><circle cx="50" cy="50" r="27" fill="none" stroke="#151018" stroke-width="1.5" stroke-dasharray="2 3"/><text font-family="Inter,sans-serif" font-weight="800" font-size="9" letter-spacing="1" fill="#151018" text-anchor="middle"><textPath href="#arcT" startOffset="50%">DRIVE TIME FROM</textPath></text><text font-family="Inter,sans-serif" font-weight="800" font-size="9" letter-spacing="1" fill="#151018" text-anchor="middle"><textPath href="#arcB" startOffset="50%">CONVENTION</textPath></text><text x="11" y="53.5" text-anchor="middle" font-size="8" fill="#151018">★</text><text x="89" y="53.5" text-anchor="middle" font-size="8" fill="#151018">★</text><text x="50" y="55" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="24" fill="#151018">${it.t}</text><text x="50" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="8.5" fill="#151018">MIN</text></svg></div>
  ${it.pk?(it.pu?`<a class="pick" href="https://www.clarivoy.com/about#cvab-team" target="_blank" rel="noopener" title="Meet the Clarivoy team"><small>Clarivoy team pick</small><b>${it.pk}</b></a>`:`<div class="pick"><small>Clarivoy team pick</small><b>${it.pk}</b></div>`):''}
  ${it.img?`<div class="sign photo" style="--fit:${it.fit||'cover'};--pos:${it.pos||'50% 50%'}"><img src="${it.img}" alt="${it.n} sign" loading="lazy"></div>`:`<div class="sign"><div class="neon">${it.n}</div><span class="slot">Sign photo coming</span></div>`}
  <div class="body">
