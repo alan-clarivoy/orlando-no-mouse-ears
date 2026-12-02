@@ -348,6 +348,7 @@ let taps=0,tt;const sub=h.querySelector('span');sub&&sub.addEventListener('click
 document.addEventListener('click',ev=>{const s=ev.target.closest&&ev.target.closest('.sign');if(s&&s.querySelector('.spookcar')){s.classList.remove('roll');void s.offsetWidth;s.classList.add('roll')}});
 const pm=document.querySelector('.pm');if(pm){const t=pm.querySelectorAll('text');const msgs=[['WISH YOU','WERE AT','BOOTH 961'],['TELL US','WHERE YOU','ENDED UP'],['CLARIVOY','BOOTH 961','FEB 17 2027']];let i=0;
 pm.addEventListener('click',()=>{const m=msgs[i++%msgs.length];t.forEach((x,j)=>x.textContent=m[j]);pm.classList.remove('thunk');void pm.getBBox();pm.classList.add('thunk')})}
+console.log('%cClarivoy here.%c We\'d attribute this visit to curiosity. https://www.clarivoy.com','font:800 14px Inter,sans-serif;color:#ff3d8b','font:14px Inter,sans-serif');
 }
 </script>
 </body>
